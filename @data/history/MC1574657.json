@@ -1,0 +1,48 @@
+{
+  "id": "MC1574657",
+  "versions": [
+    {
+      "capturedAt": "2026-12-01T01:04:43.97Z",
+      "source": "ingest",
+      "message": {
+        "ActionRequiredByDateTime": null,
+        "Attachments": null,
+        "AttachmentsArchive": null,
+        "Body": {
+          "Content": "<p><b><b>What and why</b></b></p><p>Microsoft is strengthening Microsoft Entra Seamless Single Sign-On (SSO) security by introducing <b>Kerberos channel-binding validation</b>. This enhancement helps protect against attacks in which Kerberos authentication exchanges are intercepted and relayed to the Seamless SSO endpoint.</p><p></p><p>Channel binding uses information derived from the HTTPS server certificate to validate that Kerberos authentication occurs over the expected Transport Layer Security (TLS) connection. Organizations using TLS inspection or clients that don't support channel binding might need to update their configurations before enabling enforcement.</p><p></p><p><b><b>Rollout schedule</b></b></p><ul><li><b>General Availability (Worldwide):</b> Rollout begins in <b>late November 2026</b> and is expected to complete by <b>late November 2026</b>.</li></ul><p></p><ul><li><b>By December 1, 2027:</b> The <b>Enable channel binding for Kerberos sign-in policy will be available</b>, allowing organizations to evaluate compatibility and enable enforcement when ready.</li><li><b>After December 1, 2027</b>: Channel-binding protection will be <b>enabled by default for newly created tenants</b>.</li></ul><p></p><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Organizations using Microsoft Entra Seamless SSO, particularly those with TLS inspection infrastructure or clients that don't support Kerberos channel binding</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft Entra ID</li><li>Microsoft Entra Seamless SSO</li><li>Supported browsers, operating systems, and applications using Seamless SSO</li></ul><p><i>What will happen</i></p><ul><li>Organizations will be able to evaluate channel-binding compatibility in report-only mode through a Microsoft Graph policy.</li><li>In report-only mode, authentication won't be blocked. Microsoft Entra sign-in logs will identify attempts that would fail if enforcement were enabled.</li><li><span style=\"color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);\">When enforcement is enabled, a Kerberos Seamless SSO attempt with missing or mismatched channel-binding information is rejected. If Seamless SSO fails due to channel binding, users can still interactively sign-in with another authentication method. A successful interactive sign-in does not confirm that Seamless SSO channel binding succeeded and needs to be validated in sign-in logs.</span></li><li>TLS inspection, HTTPS interception, or other network configurations that terminate and re-encrypt traffic might cause channel-binding validation to fail.</li><li>Seamless SSO authentication with valid channel-binding information will continue normally.</li></ul><p></p><p><b><b>Action required and recommendations</b></b></p><p>Organizations using Microsoft Entra Seamless SSO should evaluate compatibility before enabling enforcement.</p><ol><li><b>Review network configurations:</b> Identify proxies, firewalls, secure web gateways, or other devices performing TLS inspection for the Seamless SSO endpoint. Preserve end-to-end TLS connectivity or configure an appropriate bypass.</li><li><b>Evaluate compatibility:</b> Use report-only mode to identify authentication attempts that would fail under enforcement. In Microsoft Entra sign-in logs, review Authentication details for the message \"Kerberos channel binding: report-only; this sign-in would have been blocked.\"</li><li><b>Test representative environments:</b> Validate browsers, operating systems, applications, network locations, VPN connections, and proxy configurations. <b>Existing Kerberos support alone does not establish channel-binding compatibility.</b></li><li><b>Resolve compatibility issues:</b> Address TLS inspection or client compatibility problems identified during testing. Repeat testing until representative Seamless SSO traffic no longer shows potential blocks.</li><li><b>Enable enforcement when ready:</b> After validation, enable enforcement and monitor sign-in logs for authentication failures or unexpected interactive sign-in prompts.</li><li><b>Prepare support teams:</b> Inform identity, network, and help-desk teams that users might successfully sign in interactively after a blocked Seamless SSO attempt. Successful interactive authentication doesn't confirm that channel binding succeeded.</li><li><b style=\"background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);\">Leverage CA + MFA:</b><span style=\"background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);\"> If enforcement can’t be enabled immediately, consider using Conditional Access with MFA as an interim measure to help reduce the risk of unauthorized access while the blocker is being addressed.</span></li></ol><p></p><p><b>Learn more</b></p><p>For policy configuration, prerequisites, report-only evaluation, enforcement, and troubleshooting, see <a href=\"https://learn.microsoft.com/entra/identity/authentication/kerberos-channel-binding\" rel=\"noopener noreferrer\" target=\"_blank\">Enable channel binding for Kerberos sign-in</a>.</p><p></p><p><b><b>Compliance considerations</b></b></p><p>This change introduces additional authentication security validation and an administrative policy for managing Kerberos channel-binding enforcement.</p>",
+          "ContentType": "html"
+        },
+        "Category": "stayInformed",
+        "Details": [
+          {
+            "Name": "Summary",
+            "Value": "Microsoft Entra Seamless SSO will enhance security by enforcing Kerberos channel-binding validation starting late November 2026. Organizations must evaluate compatibility, especially if using TLS inspection, before enabling enforcement. Report-only mode helps identify issues, and Conditional Access with MFA is recommended as an interim protection."
+          }
+        ],
+        "EndDateTime": "2026-12-30T08:00:00Z",
+        "HasAttachments": false,
+        "Id": "MC1574657",
+        "IsMajorChange": false,
+        "LastModifiedDateTime": "2026-12-01T01:04:43.97Z",
+        "Services": [
+          "Microsoft Entra"
+        ],
+        "Severity": "normal",
+        "StartDateTime": "2026-12-01T01:04:33Z",
+        "Tags": [
+          "New feature",
+          "User impact",
+          "Admin impact"
+        ],
+        "Title": "Microsoft Entra: Strengthening Seamless SSO security with Kerberos channel binding",
+        "ViewPoint": {
+          "IsArchived": null,
+          "IsFavorited": null,
+          "IsRead": null
+        },
+        "Source": "messageCenter",
+        "AdditionalProperties": {}
+      }
+    }
+  ]
+}
