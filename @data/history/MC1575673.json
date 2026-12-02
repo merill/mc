@@ -1,0 +1,47 @@
+{
+  "id": "MC1575673",
+  "versions": [
+    {
+      "capturedAt": "2026-12-01T18:46:00.14Z",
+      "source": "ingest",
+      "message": {
+        "ActionRequiredByDateTime": null,
+        "Attachments": null,
+        "AttachmentsArchive": null,
+        "Body": {
+          "Content": "<p><b>What and Why:</b></p><p>Microsoft Defender for endpoint EDR updates will no longer be bundled with monthly Windows cumulative updates. Going forward, these EDR updates will be delivered through KB5005292 via Microsoft Update, WSUS, Configuration Manager (SCCM), and ADL (MMPC).<span style=\"color: rgb(36, 36, 36); background-color: rgb(255, 255, 255);\">This new delivery process aligns more closely with how other Defender updates are delivered, and allows more flexibility in delivering critical functionality independent of monthly operating system updates.&nbsp;&nbsp;</span></p><p></p><p><b>Rollout Schedule:</b></p><p>The publication date of this post reflects the required start and end date fields in this communication; the actual rollout has been ongoing for several months. For more information, see the previous Message Center post MC1381119.</p><ul><li><span style=\"background-color: transparent; color: windowtext;\">10.8837.26060.2027 was the last version of the </span><span style=\"background-color: rgb(255, 255, 255); color: rgb(36, 36, 36);\">EDR sensor client component</span><span style=\"background-color: transparent; color: windowtext;\"> shipped in the monthly Windows security updates for Windows 10 and 11 on in-service EDR sensor clients. 10.8838.26060.15013+, the next version of KB5005292, are only shipping outside of the LCU</span></li><li><span style=\"background-color: transparent; color: windowtext;\">Client and server (Windows Server 2019+) rollout of 10.8839.26080.2007+ has begun and will take about 2 months to complete, with the client rollout releasing before the server rollout. 10.8839.26080.2007 will </span><b style=\"background-color: transparent; color: windowtext;\">not </b><span style=\"background-color: transparent; color: windowtext;\">ship through LCU for Windows 10 or 11 or server devices running in-service EDR sensor clients. It will only ship through </span><span style=\"background-color: transparent; color: rgb(36, 36, 36);\">Microsoft Update, WSUS, Configuration Manager (SCCM), or ADL (MMPC). </span><span style=\"background-color: rgb(255, 255, 255); color: windowtext;\">Intune managed devices can also receive this KB.</span></li></ul><p></p><p><b>Who is affected:</b> <span style=\"color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);\">Organizations using Microsoft Defender for endpoint.</span></p><p><b>Platforms/Services:</b> <span style=\"color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);\">EDR updates will now ship through KB5005292 for Windows 10, Windows 11, and Windows Server 2019, 2022, and 2025 devices, in addition to the current OSes the KB ships to.&nbsp;&nbsp;</span></p><p></p><p><b style=\"background-color: transparent; color: windowtext;\">What will happen:</b></p><ul><li><span style=\"background-color: transparent; color: windowtext;\">EDR updates will no longer be bundled with the monthly Windows security update.</span></li><li><span style=\"background-color: transparent; color: windowtext;\">EDR updates will be delivered through KB5005292 once required prerequisite updates are installed.</span></li><li><span style=\"background-color: transparent; color: windowtext;\">A new Defender Update Service will be introduced on Windows 10, Windows 11, and Windows Server 2019 and later.</span></li><li><span style=\"background-color: transparent; color: windowtext;\">When the first update is installed, a new directory will be created on the device: %ProgramData%\\Microsoft\\Microsoft Defender\\Defender Update</span></li><li><span style=\"background-color: transparent; color: windowtext;\">EDR updates typically do </span><b style=\"background-color: transparent; color: windowtext;\">not </b><span style=\"background-color: transparent; color: windowtext;\">require a device restart. In rare scenarios, a restart may be required.</span></li></ul><p><b style=\"background-color: transparent; color: windowtext;\">Prerequisite updates:</b></p><p><span style=\"background-color: transparent; color: windowtext;\">Devices must be running </span><b style=\"background-color: transparent; color: windowtext;\">Sense version 10.8798.25857.1000 or later</b><span style=\"background-color: transparent; color: windowtext;\"> and have one of the following updates (or later) installed:</span></p><ul><li><span style=\"background-color: transparent; color: windowtext;\">Win11 24H2 KB 5062660 (2025-07 Cumulative Update Preview)</span></li><li><span style=\"background-color: transparent; color: windowtext;\">Win11 23H2 KB 5062663 (2025-07 Cumulative Update Preview)</span></li><li><span style=\"background-color: transparent; color: windowtext;\">Win11 22H2 KB 5062663 (2025-07 Cumulative Update Preview)</span></li><li><span style=\"background-color: transparent; color: windowtext;\">Win10 22H2 KB 5062649 (2025-07 Cumulative Update Preview)</span></li><li><span style=\"background-color: transparent; color: windowtext;\">Win10 1809 KB 5063877 (2025-08 Cumulative Update)</span></li><li><span style=\"background-color: transparent; color: windowtext;\">Server 2019 KB 5063877 (2025-08 Cumulative Update)</span></li><li><span style=\"background-color: transparent; color: windowtext;\">Server 2022 KB 5063880 (2025-08 Cumulative Update)</span></li><li><span style=\"background-color: transparent; color: windowtext;\">Server 2025 KB 5063878 (2025-08 Cumulative Update)</span></li></ul><p></p><p></p><p><b>Action Required/Recommendations:</b></p><ul><li><b style=\"background-color: rgb(255, 255, 255); color: windowtext;\">Check update configurations for specialized device groups and include KB5005292 in all update configurations.</b><span style=\"background-color: rgb(255, 255, 255); color: windowtext;\"> If your organization manages any devices with a separate update policy, such as Windows LTSC devices or other specialized groups like kiosks, servers, or other devices with restricted update policies, confirm that KB5005292 is approved and allowed for those devices. These devices must be manually configured to receive KB5005292 to continue receiving EDR updates.</span></li><li><span style=\"background-color: rgb(255, 255, 255); color: windowtext;\">If you use WSUS or Configuration Manager, verify that KB5005292 is included in the products, classifications, and approval rules that apply to these devices.</span></li><li><span style=\"background-color: rgb(255, 255, 255); color: windowtext;\">Devices that aren't configured to receive KB5005292 won't get EDR updates once they're no longer delivered through the monthly Windows security update.</span></li><li><span style=\"background-color: transparent; color: windowtext;\">Review internal documentation and operational procedures that reference Defender for endpoint update behavior.</span></li><li><span style=\"background-color: transparent; color: windowtext;\">Inform helpdesk and security operations teams about the new update delivery method.</span></li></ul><p></p><p></p><p><span style=\"background-color: transparent; color: windowtext;\">For more information, see </span><a href=\"https://support.microsoft.com/en-us/topic/microsoft-defender-for-endpoint-update-for-edr-sensor\" rel=\"noopener noreferrer\" target=\"_blank\">Microsoft Defender for Endpoint update for EDR Sensor | Microsoft Support</a><span style=\"background-color: transparent; color: windowtext;\">.</span></p><p><b>Compliance considerations:</b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
+          "ContentType": "html"
+        },
+        "Category": "planForChange",
+        "Details": [
+          {
+            "Name": "Summary",
+            "Value": "Microsoft Defender for Endpoint EDR updates will no longer be bundled with monthly Windows updates and will instead be delivered via KB5005292 through Microsoft Update, WSUS, SCCM, and ADL. Organizations must configure update policies to include KB5005292 to continue receiving EDR updates."
+          }
+        ],
+        "EndDateTime": "2027-01-03T08:00:00Z",
+        "HasAttachments": false,
+        "Id": "MC1575673",
+        "IsMajorChange": false,
+        "LastModifiedDateTime": "2026-12-01T18:46:00.14Z",
+        "Services": [
+          "Microsoft Defender XDR"
+        ],
+        "Severity": "normal",
+        "StartDateTime": "2026-12-01T18:45:45Z",
+        "Tags": [
+          "Feature update",
+          "Admin impact"
+        ],
+        "Title": "MDE EDR Updates Will Begin Using Microsoft Update, continued",
+        "ViewPoint": {
+          "IsArchived": null,
+          "IsFavorited": null,
+          "IsRead": null
+        },
+        "Source": "messageCenter",
+        "AdditionalProperties": {}
+      }
+    }
+  ]
+}

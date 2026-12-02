@@ -1,0 +1,47 @@
+{
+  "id": "MC1575961",
+  "versions": [
+    {
+      "capturedAt": "2026-12-02T00:52:20.677Z",
+      "source": "ingest",
+      "message": {
+        "ActionRequiredByDateTime": "2027-01-17T08:00:00Z",
+        "Attachments": null,
+        "AttachmentsArchive": null,
+        "Body": {
+          "Content": "<p><b><b>What and why</b></b></p><p>We are introducing tenant-specific runner keys for the legacy Microsoft eCDN Silent Testing experience to strengthen the security of Silent Test runners. Currently, legacy runners use a tenant ID for configuration. With this change, each runner must also provide a valid tenant-specific runner key.</p><p><b>Beginning January 18, 2027</b>, legacy Silent Test runners without a valid tenant-specific runner key will no longer receive Silent Tests. This change applies only to legacy Silent Test deployments, including script-based and Direct Runner configurations. It does not affect the new Teams-based Silent Testing experience.</p><p><b><b>Rollout schedule</b></b></p><ul><li><b>General Availability (Worldwide, GCC, GCC High, DoD):</b> Rollout will begin in early December 2026 and is expected to complete by mid-December 2026.</li><li><b>Monitoring period:</b> December 7, 2026, through January 17, 2027. Existing legacy Silent Test runners will continue to work without a runner key during this period.</li><li><b>Enforcement:</b> Beginning January 18, 2027, legacy Silent Test runners without a valid runner key will no longer receive Silent Tests.</li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Organizations using the legacy Microsoft eCDN Silent Testing experience, including script-based and Direct Runner deployments.</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft eCDN Silent Testing</li><li>Windows Silent Test runners</li><li>Mac Silent Test runners</li><li>Direct Runner deployments</li></ul><p><i>What will happen</i></p><ul><li>Legacy Silent Test runners will require a valid tenant-specific runner key in addition to the existing tenant ID.</li><li>Windows Silent Test runners will require the <code>$RunnerKey</code> value alongside the existing <code>$TenantID</code>.</li><li>Mac Silent Test runners will require the <code>runnerKey</code> value alongside the existing <code>ecdnCustomerId</code>.</li><li>Direct Runner deployments will require the runner key in the runner URL using <code>#rk=</code>.</li><li>Administrators can manage runner keys through the new Runner keys page in the Microsoft eCDN admin portal. Organizations can maintain up to five active runner keys, each valid for 12 months.</li></ul><p class=\"ql-indent-1\"><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/11/22620-1.png\" alt=\"runner keys button\" width=\"400\"></p><p class=\"ql-indent-1\"><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/11/22620-2.png\" alt=\"runner keys management\" width=\"400\"></p><p><i>Runner keys help page</i></p><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/11/22620-3.png\" alt=\"runner keys help button\" width=\"400\"></p><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/11/22620-4.png\" alt=\"runner keys help page\" width=\"400\"></p><p><b><b>Action required and recommendations</b></b></p><p>If your organization uses legacy Microsoft eCDN Silent Testing, complete these following actions <b>before January 18, 2027</b>:</p><ol><li>Schedule a Silent Test in the Microsoft eCDN admin portal.</li><li>Generate a tenant-specific runner key. Copy and securely store the key when it appears during creation.</li><li>Update your runner configuration:&nbsp;<ul><li><b>Windows:</b> Add <code>$RunnerKey</code> alongside <code>$TenantID</code>. Redeploy the script using your existing deployment method, such as Intune, Microsoft Configuration Manager, or Group Policy.</li><li><b>Mac:</b> Add <code>runnerKey</code> alongside <code>ecdnCustomerId</code> and redeploy the script.</li><li><b>Direct Runner:</b> Update the runner URL to include the runner key using <code>#rk=</code>.</li></ul></li><li>Confirm that the updated runners continue to participate successfully in Silent Tests.</li></ol><p>We recommend that you manage runner keys through the <b><i>Runner keys</i></b> page in the Microsoft eCDN admin portal and account for their 12-month validity when planning key maintenance.</p><p><b><b>Learn more</b></b></p><ul><li><a href=\"https://learn.microsoft.com/ecdn/how-to/perform-silent-test\" rel=\"noopener noreferrer\" target=\"_blank\">How to Perform a silent test | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
+          "ContentType": "html"
+        },
+        "Category": "planForChange",
+        "Details": [
+          {
+            "Name": "Summary",
+            "Value": "Legacy Microsoft eCDN Silent Test runners must use tenant-specific runner keys by January 18, 2027, to enhance security. This affects script-based and Direct Runner deployments on Windows and Mac. Administrators should generate and configure runner keys via the Microsoft eCDN admin portal before the enforcement date."
+          }
+        ],
+        "EndDateTime": "2027-03-08T08:00:00Z",
+        "HasAttachments": false,
+        "Id": "MC1575961",
+        "IsMajorChange": true,
+        "LastModifiedDateTime": "2026-12-02T00:52:20.677Z",
+        "Services": [
+          "Microsoft Teams"
+        ],
+        "Severity": "normal",
+        "StartDateTime": "2026-12-02T00:51:27Z",
+        "Tags": [
+          "Feature update",
+          "Admin impact"
+        ],
+        "Title": "Microsoft eCDN: Update legacy Silent Test runners to use runner keys",
+        "ViewPoint": {
+          "IsArchived": null,
+          "IsFavorited": null,
+          "IsRead": null
+        },
+        "Source": "messageCenter",
+        "AdditionalProperties": {}
+      }
+    }
+  ]
+}
