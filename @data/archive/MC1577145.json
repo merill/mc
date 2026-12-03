@@ -1,0 +1,38 @@
+{
+  "ActionRequiredByDateTime": null,
+  "Attachments": null,
+  "AttachmentsArchive": null,
+  "Body": {
+    "Content": "<p><b><b>What and Why:</b></b></p><p>We are expanding access denied reporting in SharePoint Advanced Management/Copilot tenants beyond Restricted Access Control (RAC). The enhanced Actions Blocked by Policy report helps administrators identify SharePoint and OneDrive access denials, the affected sites and users, and the policy responsible for each blocked action.</p><p>Administrators can generate reports in the SharePoint admin center under <b>Reports &gt; Content policy analytics</b>, or by using the SharePoint Online Management Shell.</p><p>These reports are available to customers with SharePoint Advanced Management (SAM). SAM is also included with Microsoft 365 Copilot, so customers with a Microsoft 365 Copilot license can use these reports without purchasing a separate SAM license.</p><p><b><b>Rollout Schedule:</b></b></p><p>General Availability (Worldwide): We will begin rolling out on mid January 2027 and expect to complete by mid February 2027.</p><p>Public Preview (Worldwide): We will begin rolling out on early December 2026 and expect to complete by mid January 2027.</p><p><b><b>Impact on Your Organization:</b></b></p><p>SharePoint administrators will be able to:</p><ul><li>Review the sites with the highest access-denial activity, including site name, URL, sensitivity, site type, denial count, unique users denied access, and Policy.</li><li>Generate a report across all supported policies, or use the optional <code>-PolicyName</code> PowerShell parameter to filter to a specific policy.</li><li>Run a new report and download detailed CSV reports for further analysis, including the new Policy column.</li></ul><p>Supported policies include Restricted access control, Unmanaged device, Information barrier, Restricted domain, Restricted access for OneDrive sites, IP, Authentication context, Sensitive by default, Block download for Microsoft 365 groups, Data loss prevention with device restrictions, Block download file type, Block access from everyone, and Data loss prevention.</p><p>Omitting <code>-PolicyName</code> generates an all-policy report. To generate a RAC-only report, specify <code>-PolicyName \"Restricted access control\"</code>.</p><p>This update only concerns reporting, not changes to your configured access policies.</p><p><b><b>Action Required/Recommendations:</b></b></p><h3>How to run the access denied report in the SharePoint admin center</h3><ol><li>Open the <b>SharePoint admin center</b> and navigate to <b>Reports &gt; Content policy analytics</b>.</li><li>Use the option to run a new report.</li><li>Once the report is available, review the sites with the highest access-denial activity. The report includes site name, URL, sensitivity, site type, denial count, unique users denied access, and Policy.</li><li>Download the detailed report for further analysis of the affected sites, users, and policies responsible for blocked actions.</li></ol><p></p><h3>How to run the access denied report via SharePoint PowerShell</h3><p>For PowerShell reporting, use a supported SharePoint Online Management Shell version and connect to your tenant administration endpoint. If you use scripts or downstream tools to process reports, review their handling of the <i>Policy </i>column and choose whether to generate all-policy or policy-filtered reports.</p><p>Generate an all-policy report:</p><pre><code>Connect-SPOService `\n    -Url \"https://&lt;tenant&gt;-admin.sharepoint.com\"\n\nStart-SPORestrictedAccessForSitesInsights `\n    -ActionsBlockedByPolicy `\n    -Force\n</code></pre><p>Generate a report for Restricted access for OneDrive sites:</p><pre><code>Start-SPORestrictedAccessForSitesInsights `\n    -ActionsBlockedByPolicy `\n    -PolicyName \"Restricted access for OneDrive sites\" `\n    -Force\n</code></pre><p>Generate a report for Restricted access control:</p><pre><code>Start-SPORestrictedAccessForSitesInsights `\n    -ActionsBlockedByPolicy `\n    -PolicyName \"Restricted access control\" `\n    -Force\n</code></pre><p>List generated reports and their status:</p><pre><code>Get-SPORestrictedAccessForSitesInsights `\n    -ActionsBlockedByPolicy |\n    Format-Table Id,CreatedDateTimeInUtc,Status\n</code></pre><p>After the report completes, substitute its ID to view or download detailed denials:</p><pre><code>$reportId = <b>guid</b>\"&lt;report ID&gt;\"\nGet-SPORestrictedAccessForSitesInsights `\n    -ActionsBlockedByPolicy `\n    -ReportId $reportId `\n    -Content AllDenials\n\nGet-SPORestrictedAccessForSitesInsights `\n    -ActionsBlockedByPolicy `\n    -ReportId $reportId `\n    -Content AllDenials `\n    -Action Download\n</code></pre><p><code>-PolicyName</code> matching is case-insensitive. Use the supported policy names without leading or trailing spaces.</p><h3>Things to note</h3><ul><li><b>Report frequency:</b> A new report can be generated at most once every 24 hours through the SharePoint admin center or PowerShell.</li><li><b>Reporting period:</b> Reports cover the last 28 days. Custom reporting periods are not supported.</li><li><b>Policy filtering:</b> The admin center reports across all supported policies. Filtering to a specific policy is available only through PowerShell using <code>-PolicyName</code>.</li><li><b>Report history:</b> The admin center displays only the latest completed report. Earlier completed reports can be listed, viewed, and downloaded through PowerShell using their report IDs.</li></ul><p><b><b>Compliance considerations:</b></b></p><p>No compliance considerations identified, review as appropriate for your organization.</p>",
+    "ContentType": "html"
+  },
+  "Category": "planForChange",
+  "Details": [
+    {
+      "Name": "Summary",
+      "Value": "SharePoint Advanced Management expands access denied reporting beyond Restricted Access Control, enabling admins to identify denied actions, affected sites, users, and policies via the SharePoint admin center or PowerShell. Reports cover multiple policies, update daily, span 28 days, and roll out from December 2026 to February 2027."
+    }
+  ],
+  "EndDateTime": "2027-04-14T07:00:00Z",
+  "HasAttachments": false,
+  "Id": "MC1577145",
+  "IsMajorChange": false,
+  "LastModifiedDateTime": "2026-12-02T20:45:50.677Z",
+  "Services": [
+    "SharePoint Online"
+  ],
+  "Severity": "normal",
+  "StartDateTime": "2026-12-02T20:44:59Z",
+  "Tags": [
+    "Feature update",
+    "Admin impact"
+  ],
+  "Title": "Access denied reporting for SharePoint security policies",
+  "ViewPoint": {
+    "IsArchived": null,
+    "IsFavorited": null,
+    "IsRead": null
+  },
+  "Source": "messageCenter",
+  "AdditionalProperties": {}
+}
