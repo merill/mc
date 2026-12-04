@@ -1,0 +1,41 @@
+{
+  "id": "MC1579665",
+  "versions": [
+    {
+      "capturedAt": "2026-12-04T18:00:15.133Z",
+      "source": "ingest",
+      "message": {
+        "ActionRequiredByDateTime": null,
+        "Attachments": null,
+        "AttachmentsArchive": null,
+        "Body": {
+          "Content": "<div><b>What and why:</b></div><div>Windows 11 build revision numbers have naturally incremented past 9999 and now have five digits for some Windows versions. The build revision number is the last part of the OS version number, for example, 10075 in 26300.<b>10075.</b></div><div><br></div><div><b>Rollout schedule:</b></div><ul><li><b>November 2026 non-security preview update</b> (<a href=\"https://support.microsoft.com/servicing/os/windows-11/2026/11/kb5132057-windows-11-25h2-26h2-update\" rel=\"noopener noreferrer\" target=\"_blank\">KB5132057</a>): First five-digit build revision numbers for Windows 11, versions 26H2 and 25H2 (OS builds 26300.10075 and 26200.10075).&nbsp;</li><li><b>December 2026 security update, scheduled for December 8, 2026:</b> First security update with five-digit build revision numbers for Windows 11, versions 26H2, 25H2, and 24H2. For version 24H2, this is the first update of any kind with a five-digit build revision number.</li></ul><div><br></div><div><b>Impact on your organization:</b></div><div>Windows update behavior stays the same. However, policies, filters, or tools that assume a build revision number never exceeds four digits might not work as expected. For example:&nbsp;</div><ul><li><b>Device compliance policies</b> that set a <b>Maximum OS version</b> with a revision of 9999 (for example, 10.0.26200.9999). Devices running a five-digit revision fall outside that range and might be marked as noncompliant. Depending on your configuration, this can start a grace period, send noncompliance notifications to users, or block access to company resources.</li><li><b>Enrollment restrictions</b> that set a maximum OS version.</li><li><b>Device filters, dynamic groups, scripts, or reports</b> that compare OS versions against a four-digit value (for example, operatingSystemVersion -lt 10.0.26200.9999).</li><li><b>Any device management, security, or reporting solutions</b> that parse or compare Windows OS build numbers.</li></ul><div><br></div><div><b>Action required/recommendations:</b></div><div>You don't need to change your Windows update policies. Before December 8, 2026:&nbsp;</div><ul><li>Review device compliance policies, enrollment restrictions, filters, and scripts for any maximum OS version or comparison value that uses 9999 as the build revision number. To allow all build revisions, use the highest build revision value that your device management solution supports. For example, Microsoft Intune supports a maximum value of 65535. In some solutions, 99999 might not work because it's higher than the supported maximum.</li><li>If you use Microsoft Intune, see Windows compliance settings in Microsoft Intune &gt; <b>Device properties</b> &gt; <a href=\"https://learn.microsoft.com/intune/device-security/compliance/ref-windows-settings#device-properties\" rel=\"noopener noreferrer\" target=\"_blank\"><b>Operating system version.</b></a></li><li>Check with your third-party management or reporting vendors to confirm that their solutions support five-digit build revision numbers.</li></ul><div><br></div><div><b>Compliance considerations:</b></div><div>Review device compliance policies that set a Maximum OS version with a build revision of 9999 and update them as needed.</div>",
+          "ContentType": "html"
+        },
+        "Category": "stayInformed",
+        "Details": [],
+        "EndDateTime": "2027-12-04T18:00:13.977Z",
+        "HasAttachments": false,
+        "Id": "MC1579665",
+        "IsMajorChange": true,
+        "LastModifiedDateTime": "2026-12-04T18:00:15.133Z",
+        "Services": [
+          "Windows"
+        ],
+        "Severity": "normal",
+        "StartDateTime": "2026-12-04T18:00:13.98Z",
+        "Tags": [
+          "Admin impact"
+        ],
+        "Title": "Action recommended: Prepare for five-digit Windows 11 build revisions",
+        "ViewPoint": {
+          "IsArchived": null,
+          "IsFavorited": null,
+          "IsRead": null
+        },
+        "Source": "messageCenter",
+        "AdditionalProperties": {}
+      }
+    }
+  ]
+}
