@@ -1,0 +1,46 @@
+{
+  "ActionRequiredByDateTime": null,
+  "Attachments": null,
+  "AttachmentsArchive": null,
+  "Body": {
+    "Content": "<p><b><b>What and why</b></b></p><p>We are introducing a new Microsoft Purview role, <b>Data Classification Contributor</b>, and role group, <b>Data Classification Contributors</b>, to support long-running operations such as recurring content scans and classification. The new role is intended exclusively for a Purview-managed agent created after a tenant's Global Administrator grants consent in Microsoft Purview. <b>Administrators should not assign this role manually.</b></p><p>The Purview service will map this role to the Microsoft Entra <b>Purview Workload Content Writer</b> role. Microsoft 365 services check these roles before allowing long-running Purview operations to scan and classify content. These roles authorize Purview operations only. They do not expand existing Purview permissions or grant access to operations outside Purview.</p><p><b><b>Rollout schedule</b></b></p><ul><li><b>Worldwide:</b> Rollout will begin in early January 2027 and is expected to complete by mid-January 2027.</li></ul><p><b><b>Impact on your organization</b></b></p><p><i>Who is affected</i></p><ul><li>Global Administrators in the tenant.</li><li>Administrators managing roles and permissions in the Microsoft Purview portal.</li><li>Administrators managing roles and permissions in the Microsoft Entra portal.</li><li>Administrators managing Privileged Identity Management (PIM) notifications or audit logs in Microsoft Entra.</li></ul><p><i>Platforms and services</i></p><ul><li>Microsoft Purview</li><li>Microsoft Entra</li><li>Microsoft 365 services</li></ul><p><i>What will happen</i></p><ul><li>In tenants where the Global Administrator grants the required consent, Purview will create an agent user named <b>Purview Data Classification Agent User</b> and assign the new <b>Data Classification Contributor</b> role to this agent.</li><li>When the agent's role assignment syncs to Microsoft Entra, administrators may receive PIM notification emails indicating that a new principal was added to the <b>Purview Workload Content Writer</b> role. Administrators may also see related entries in Microsoft Entra audit logs.</li><li>To confirm that these notifications and audit log entries reflect expected Microsoft service activity, verify the following assignment details:<ul><li><b>Initiator:</b> <code>PurviewRoleAssignmentMigrator</code> (application ID: <code>7fe3d988-4f3b-4f33-83bd-1fb921a35ed2</code>)</li><li><b>Assignee:</b> Purview Data Classification Agent User</li><li><b>Assigned role:</b> Purview Workload Content Writer</li></ul></li><li>If any of these details do not match, follow your organization's standard security investigation process.</li><li>The agent is provisioned through a Microsoft-managed agent blueprint and cannot create other agent identities.</li><li>Existing role assignments and permissions will remain unchanged.</li><li>Because recurring scans and similar operations are long-running, the agent's role assignment will remain active rather than being granted just-in-time.</li></ul><p><b><b>Action required and recommendations</b></b></p><p>No manual role reassignment or editing is required. The <b>Data Classification Contributors</b> role group is intended exclusively for the Purview-managed agent. <b>Do not assign users to this role group.</b></p><p>We recommend that you:</p><ul><li>Review and update your organization's internal access management documentation to reflect the new role and role group.</li><li>Inform your Microsoft Entra and security operations teams about the expected role-assignment notifications for the Purview Data Classification Agent User.</li><li>Review your PIM policies for the <b>Purview Workload Content Writer</b> role.</li></ul><p><b><b>Learn more</b></b></p><ul><li><a href=\"https://learn.microsoft.com/entra/agent-id/authorization-agent-id\" rel=\"noopener noreferrer\" target=\"_blank\">Authorization in Microsoft Entra Agent ID | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/purview/purview-role-assignment-migrator\" rel=\"noopener noreferrer\" target=\"_blank\">Microsoft Purview Role Assignment Migrator | Microsoft Learn</a></li><li><a href=\"https://learn.microsoft.com/defender-office-365/scc-permissions\" rel=\"noopener noreferrer\" target=\"_blank\">Roles and role groups in Microsoft Defender for Office 365 and Microsoft Purview - Microsoft Defender for Office 365 | Microsoft Learn</a></li></ul><p><b><b>Compliance considerations</b></b></p><p>No compliance considerations identified. Review as appropriate for your organization.</p>",
+    "ContentType": "html"
+  },
+  "Category": "stayInformed",
+  "Details": [
+    {
+      "Name": "RoadmapIds",
+      "Value": "582702"
+    },
+    {
+      "Name": "Summary",
+      "Value": "Microsoft Purview introduces the Data Classification Contributor role and role group for long-running operations, assigned only to a Purview-managed agent after Global Administrator consent. Rollout starts January 2027. Administrators should not assign this role manually but update documentation and monitor related notifications. Existing permissions remain unchanged."
+    },
+    {
+      "Name": "Platforms",
+      "Value": "Web"
+    }
+  ],
+  "EndDateTime": "2027-02-19T08:00:00Z",
+  "HasAttachments": false,
+  "Id": "MC1588801",
+  "IsMajorChange": false,
+  "LastModifiedDateTime": "2026-12-12T00:43:22.383Z",
+  "Services": [
+    "Microsoft Purview"
+  ],
+  "Severity": "normal",
+  "StartDateTime": "2026-12-12T00:43:16Z",
+  "Tags": [
+    "Feature update",
+    "Admin impact"
+  ],
+  "Title": "Microsoft Purview: Introducing a new role and role group to support long-running operations",
+  "ViewPoint": {
+    "IsArchived": null,
+    "IsFavorited": null,
+    "IsRead": null
+  },
+  "Source": "messageCenter",
+  "AdditionalProperties": {}
+}
