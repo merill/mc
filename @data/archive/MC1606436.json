@@ -1,0 +1,45 @@
+{
+  "ActionRequiredByDateTime": null,
+  "Attachments": null,
+  "AttachmentsArchive": null,
+  "Body": {
+    "Content": "<p><b>What and why</b></p><p>Microsoft Purview Data Loss Prevention (DLP) policies for Microsoft Copilot Cowork can now protect files that users upload, reference or attach in prompts, including files sent to web search. Admins can block files that contain sensitive information types (SITs), files with specific sensitivity labels, and files that aren't labeled. This update also changes how existing sensitivity label policies apply to files in prompts, so review the action required below.</p><p><b>When this will happen:</b></p><p>Public Preview: We will begin rolling out mid-January 2027 and expect to complete by early February 2027.</p><p>General Availability (Worldwide): We will begin rolling out on early March 2027 and expect to complete by early March 2027.</p><p><b>How this will affect your organization:</b></p><p>Who is affected:&nbsp;</p><ul><li>Microsoft tenants with access to Microsoft Cowork; admins managing Microsoft Purview DLP policies for Microsoft Cowork.</li></ul><p>What will happen:&nbsp;</p><p>Admins can configure DLP policies in the Microsoft Purview portal to restrict Cowork from processing prompts containing selected sensitive information types (SITs), including default and custom SITs in files and emails. Prompts containing sensitive data will not receive Cowork responses and will not be used for external web search or internal Microsoft Graph grounding.</p><p>Admins can also configure DLP policies to restrict Cowork from sending prompts to Web Search (Bing Search API) containing selected SITs. In that case, prompts containing sensitive data will receive Cowork responses based on internal data sources but will not be used for external web search.</p><p>Today, DLP for Microsoft Cowork evaluates the text that users type into a prompt. With this update, rules for the Processing prompts activity can also evaluate files in the prompt, using these conditions:</p><ul><li>Content contains sensitive information types: Cowork doesn't process a file whose content matches the selected SITs. Files don't need a label to be protected.</li><li>Content is not labeled: applies to files that don't have a sensitivity label, so you can keep unclassified files out of Cowork until they're labeled.</li></ul><p>You cannot combine SIT and sensitivity label conditions in the same rule, so you will need to create separate rules. For each rule, choose Block, so Cowork doesn't use the file's content in any way, or Block web search only, so Cowork can still answer from internal sources but doesn't send the file to web search. Blocking a file doesn't change the user's access to it.</p><p>With this new condition, you can specify sensitive info types (SITs) that should be blocked when entering a prompt as an uploaded file or a link to a file. Policy matches appear in Activity Explorer and audit, and you can run policies in simulation mode before you turn them on.</p><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/12/22860-1.png\" width=\"300\"></p><p><img src=\"https://support.microsoft.com/en-us/customercomms/media/messagecenter/2026/12/22860-2.png\" width=\"300\"></p><p><b>Action required / Recommendations</b></p><ul><li>This feature will be available automatically by the specified date with no admin action required. Admins can opt-in to use the feature by setting up a new policy. Review your current configuration to assess the impact on your organization.</li><li><b>Action required:</b> If you select to prevent labeled files uploaded or referenced in a Cowork prompt, create or review your existing Copilot and Cowork DLP policies that use sensitivity labels. When this update reaches your tenant, add a sensitivity label condition with the same labels to a rule for processing prompts, and turn that rule on directly so there's no gap in protection. Because content-is-not-labeled and SIT conditions can match many files, test those in simulation mode with a pilot group first. Let your helpdesk know that Copilot may decline to use some files in prompts. Sensitivity label, unlabeled, and file conditions require Microsoft 365 E5.</li><li>To configure: In the Microsoft Purview portal, go to Data loss prevention &gt; Policies &gt; Create policy, and choose Microsoft Copilot, Copilot Chat, and Copilot Cowork as the data to protect. Enter the policy details and choose the users and groups to include or exclude. Create a rule, select the Processing prompts activity, and select Files in prompt. Add conditions: sensitive information types. Choose Block or Block web search only. Turn on the policy. For new SIT or unlabeled rules, consider simulation mode first.</li><li>To edit or view a DLP for Microsoft 365 Copilot policy, an admin account needs to be a member of a required role group. Data Security AI admins are also able to edit a DLP for Microsoft 365 Copilot policy.</li><li>You may want to notify your users or admins about this change and update your relevant documentation.</li></ul><p>Learn more:</p><ul><li><a href=\"https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp\" rel=\"noopener noreferrer\" target=\"_blank\">Learn about data loss prevention</a></li><li><a href=\"https://learn.microsoft.com/en-us/purview/dlp-microsoft365-copilot-location-learn-about\" rel=\"noopener noreferrer\" target=\"_blank\">Learn about the Microsoft 365 Copilot location</a></li></ul><p><b>Compliance considerations:</b></p><p>No compliance considerations identified, validate as appropriate for your organization.</p>",
+    "ContentType": "html"
+  },
+  "Category": "stayInformed",
+  "Details": [
+    {
+      "Name": "RoadmapIds",
+      "Value": "580459"
+    },
+    {
+      "Name": "Summary",
+      "Value": "Microsoft Purview Data Loss Prevention (DLP) policies now protect files uploaded or referenced in Microsoft Copilot Cowork prompts, blocking sensitive information types and unlabeled files from processing or web search. Rolling out from January to March 2027, admins must review and update DLP policies accordingly, using simulation mode before enforcement."
+    },
+    {
+      "Name": "Platforms",
+      "Value": "Web"
+    }
+  ],
+  "EndDateTime": "2027-05-08T07:00:00Z",
+  "HasAttachments": false,
+  "Id": "MC1606436",
+  "IsMajorChange": false,
+  "LastModifiedDateTime": "2026-12-25T19:33:18.117Z",
+  "Services": [
+    "Microsoft Purview"
+  ],
+  "Severity": "normal",
+  "StartDateTime": "2026-12-25T19:33:05Z",
+  "Tags": [
+    "Admin impact"
+  ],
+  "Title": "Microsoft Purview | Data Loss Prevention- Protect sensitive files in Cowork prompts and web search",
+  "ViewPoint": {
+    "IsArchived": null,
+    "IsFavorited": null,
+    "IsRead": null
+  },
+  "Source": "messageCenter",
+  "AdditionalProperties": {}
+}
